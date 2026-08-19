@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NBA Similarity Score</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">NS</div>
+          <div>
+            <p class="eyebrow">NBA Similarity</p>
+            <h1>Player Match Lab</h1>
+          </div>
+        </div>
+
+        <label class="field-label" for="playerSearch">Choose Player</label>
+        <div class="search-box">
+          <input id="playerSearch" type="search" placeholder="Search a player">
+          <button id="clearSearch" class="icon-button" type="button" title="Clear search" aria-label="Clear search">
+            <span aria-hidden="true">x</span>
+          </button>
+        </div>
+        <div id="playerList" class="player-list" aria-label="Player results"></div>
+
+        <div class="upload-panel">
+          <label class="field-label" for="csvUpload">Load Your Dataset</label>
+          <input id="csvUpload" type="file" accept=".csv">
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" aria-label="Selected player summary">
+          <div class="selected-card">
+            <img id="selectedHeadshot" class="player-headshot selected-headshot" alt="">
+            <div>
+              <p class="eyebrow">Selected Profile</p>
+              <h2 id="selectedName">Loading</h2>
+              <p id="selectedMeta" class="muted"></p>
+            </div>
+          </div>
+          <div class="music-player" aria-label="Soundtrack player">
+            <div class="radio-face" aria-hidden="true">
+              <span class="radio-handle"></span>
+              <span class="radio-speaker"></span>
+              <span class="radio-screen">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+            </div>
+            <div class="music-info">
+              <p class="eyebrow">Soundtrack</p>
+              <strong id="trackName">No Track</strong>
+              <span id="trackStatus">Choose a song</span>
+            </div>
+            <button id="soundToggle" class="music-button" type="button" aria-label="Play soundtrack" aria-pressed="false">Play</button>
+            <button id="nextTrack" class="music-button icon-only" type="button" aria-label="Skip song">Next</button>
+          </div>
+        </section>
+
+        <section class="hero-grid">
+          <div class="court-panel">
+            <div class="shot-header">
+              <div>
+                <p class="eyebrow">Shot Profile</p>
+                <h3>Volume And Efficiency Map</h3>
+              </div>
+              <div class="shot-legend" aria-label="Shot chart color legend">
+                <span><i class="cold"></i>Cold</span>
+                <span><i class="warm"></i>Avg</span>
+                <span><i class="hot"></i>Hot</span>
+              </div>
+            </div>
+            <div class="shot-chart-wrap">
+              <svg id="shotChart" class="shot-chart" viewBox="0 0 500 470" role="img" aria-label="Interactive shot chart"></svg>
+              <div id="shotTooltip" class="shot-tooltip" role="status"></div>
+              <div id="shotBall" class="shot-ball" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="stat-panel">
+            <div class="comparison-card">
+              <img id="topMatchHeadshot" class="player-headshot match-headshot" alt="">
+              <div>
+                <p class="eyebrow">Closest Match</p>
+                <h3 id="topMatchName">-</h3>
+                <div class="big-score"><span id="topMatchScore">0</span>%</div>
+                <p id="topMatchWhy" class="muted"></p>
+              </div>
+            </div>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Match Formula</p>
+                <h3>How It Compares</h3>
+              </div>
+            </div>
+            <div class="formula-list">
+              <div>
+                <strong>Playstyle</strong>
+                <span>Scoring, rebounding, passing, defense, and role.</span>
+              </div>
+              <div>
+                <strong>Efficiency</strong>
+                <span>FG%, 3P%, FT%, TS%, and eFG% keep shot profile honest.</span>
+              </div>
+              <div>
+                <strong>Impact</strong>
+                <span>PER, BPM, VORP, WS/48, usage, and turnover rate.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="ranking-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Ranked Output</p>
+                <h3>Most Similar Players</h3>
+              </div>
+              <select id="resultLimit" aria-label="Number of results">
+                <option value="5">Top 5</option>
+                <option value="8" selected>Top 8</option>
+                <option value="10">Top 10</option>
+              </select>
+            </div>
+            <div id="matches" class="matches"></div>
+          </div>
+
+          <div class="profile-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Selected Stats</p>
+                <h3>Player Profile</h3>
+              </div>
+            </div>
+            <div id="statBars" class="stat-bars"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <audio id="soundtrack" preload="metadata"></audio>
+
+    <script src="script.js?v=music-fix-2"></script>
+  </body>
+</html>
